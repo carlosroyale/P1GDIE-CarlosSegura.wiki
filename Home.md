@@ -24,11 +24,12 @@ decisión de generar los fragmentos de vídeo de 6 segundos cada uno.
 A continuación, se detalla el aspecto visual y los componentes interactivos del reproductor multimedia desarrollado.
 
 ### 1.1 Interfaz principal del reproductor
-![Interfaz del Reproductor](./assetsReadme/interfaz.png)
+![Interfaz del Reproductor](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/interfaz.png)
 
 #### 1.1.1 Composición del reproductor personalizado
 
-![Controles del Reproductor](./assetsReadme/controles.png)
+![Controles del Reproductor](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/controles.png)
+
 El proyecto presenta un menú de controles construido íntegramente a medida. Esto garantiza una 
 independencia total de los controles nativos del navegador.
 
@@ -53,7 +54,7 @@ Para maximizar la usabilidad y lograr una navegación más fluida e intuitiva, s
 
 
 #### 1.1.3 Composición del overlay semántico
-![Overlay del Reproductor](./assetsReadme/overlay.png)
+![Overlay del Reproductor](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/overlay.png)
 
 El reproductor incluye un sistema de gráficos superpuestos, diseñados al estilo de una retransmisión televisiva. Toda la información mostrada es inyectada dinámicamente en tiempo real a partir del `payload` (JSON) alojado en la pista de metadatos WebVTT.
 
@@ -68,13 +69,15 @@ Al dispararse un evento de gol, el reproductor reorganiza el espacio visual y de
 
 
 ### 1.2 Selector de calidad y streaming adaptativo
-![Menú de calidades de vídeo](./assetsReadme/menuCalidades.png)
+![Menú de calidades de vídeo](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/menuCalidades.png)
+
 Como hemos mencionado anteriormente nuestro reproductor tiene un menú desplegable que permite al usuario forzar una 
 resolución específica (1080p, 720p, 540p) gestionada mediante nuestro motor manual MSE, o delegar el control a las 
 tecnologías de streaming adaptativo (Auto HLS o Auto DASH).
 
 ### 1.3 Navegación semántica (menú de goles)
-![Menú de selección de goles](./assetsReadme/menuGoles.png)
+![Menú de selección de goles](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/menuGoles.png)
+
 Finalmente como también hemos mencionado previamente nuestro reproductor también dispone de un menú interactivo generado 
 dinámicamente a partir de la pista de metadatos (WebVTT + JSON). Permite una navegación no lineal, saltando de forma 
 instantánea al timestamp exacto donde ocurre cada evento semántico destacado (goles).
@@ -85,7 +88,7 @@ instantánea al timestamp exacto donde ocurre cada evento semántico destacado (
 
 Para garantizar la correcta ejecución y facilitar la depuración del ciclo de vida del reproductor, se ha implementado un sistema de instrumentación por consola. A continuación, se explican los eventos registrados en una sesión típica de uso:
 
-![Logs en consola](./assetsReadme/logs.png)
+![Logs en consola](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/logs.png)
 
 * **`[DEBUG-MSE] El vídeo se ha detenido por falta de datos (Buffering)`**: Este evento se dispara (a través de los estados `waiting` o `loadstart`) cuando la aguja de reproducción alcanza el final del búfer disponible en memoria. Es la señal que activa visualmente el indicador giratorio (spinner) de carga en la interfaz mientras se descargan nuevos segmentos.
 * **`Segmento inyectado. Tenemos vídeo desde el segundo X hasta el Y`**: Confirma que un archivo fragmentado (`.m4s`) ha sido descargado, inyectado correctamente en el `SourceBuffer` (evento `updateend`) y que el navegador ya lo ha asimilado en su memoria RAM, indicando el rango temporal exacto disponible.
@@ -168,19 +171,19 @@ tipo MIME erróneo, se eliminó intencionadamente la cabecera obligatoria `WEBVT
 detecta la anomalía, rechaza las pistas por seguridad y registra la advertencia en consola. Gracias al 
 desacoplamiento, **el reproductor falla en silencio**: el vídeo principal sigue reproduciéndose con total normalidad 
 sin congelar la pantalla.
-  ![Bloqueo de pista de subtítulos por formato incorrecto](./assetsReadme/errorSubtitulos.png)
-  ![Bloqueo de pista de metadatos por formato incorrecto](./assetsReadme/errorMetadata.png)
+  ![Bloqueo de pista de subtítulos por formato incorrecto](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/errorSubtitulos.png)
+  ![Bloqueo de pista de metadatos por formato incorrecto](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/errorMetadata.png)
 
 * ✅ **MIME/Códec de Vídeo No Soportado (MSE):** Se forzó un error crítico a nivel central inyectando un códec inválido 
 durante la creación del `SourceBuffer` (simulando un formato de vídeo incompatible con el navegador del usuario). En 
 lugar de generar un cuelgue silencioso, el sistema intercepta el rechazo del navegador, aborta la tubería de carga con 
 seguridad y **despliega un panel de error amigable en la interfaz**.
-  ![Pantalla de error por códec MIME de vídeo no soportado](./assetsReadme/errorMime.png)
+  ![Pantalla de error por códec MIME de vídeo no soportado](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/errorMime.png)
 
 * ✅ **Ruta inválida de segmento (404):** Al alterar la ruta de un fragmento de vídeo, el `SourceBuffer` se detiene con 
 seguridad, el reproductor entra en estado de `ERROR` y se notifica al usuario bloqueando la pantalla con un mensaje 
 visible en la interfaz.
-  ![Pantalla de error gestionado](./assetsReadme/error_404.png)
+  ![Pantalla de error gestionado](https://github.com/carlosroyale/P1GDIE-CarlosSegura/blob/main/assetsReadme/error_404.png)
   
 
 ## 5. Incidencias y mitigaciones
